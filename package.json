@@ -17,7 +17,7 @@
     "dev:node": "npm run build --silent && node packages/node-agent/dist/cli.js",
     "dev:web": "npm run dev --workspace @agent-mesh/web-ui",
     "dev:desktop": "npm run build --silent && npm run build --workspace @agent-mesh/desktop && electron packages/desktop",
-    "package:win": "npm run build && npm run build --workspace @agent-mesh/desktop && node packages/desktop/scripts/prepare-stage.mjs && npm run package --workspace @agent-mesh/desktop",
+    "package:win": "node node_modules/electron/install.js && npm run build && npm run build --workspace @agent-mesh/desktop && node packages/desktop/scripts/prepare-stage.mjs && npm run package --workspace @agent-mesh/desktop",
     "amesh": "tsx packages/cli/src/main.ts"
   },
   "devDependencies": {
