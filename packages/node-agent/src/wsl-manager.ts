@@ -1631,8 +1631,11 @@ export class WslVmProvider implements VmProvider {
   private async verifyBrowserPreferencesPath(vmDir: string, realVmDir: string, path: string) {
     const realDefaultDir = await this.verifyBrowserProfileParents(vmDir, realVmDir, dirname(path))
     const entry = await this.browserPathEntry(path)
-    if (entry && (entry.isSymbolicLink() || !entry.isFile() || !isInside(realDefaultDir, await realpath(path)))) {
-      throw new Error('浏览器 Preferences 路径不可信，已拒绝启动。')
+    if (entry?.isSymbolicLink()) {
+      throw new Error('浏览器 Preferences 路径不能为符号链接，已拒绝启动。')
+    }
+    if (entry && (!entry.isFile() || !isInside(realDefaultDir, await realpath(path)))) {
+      throw new Error('浏览器 Preferences 路径不可信（超出受管目录或非普通文件），已拒绝启动。')
     }
     return { realDefaultDir, exists: entry !== undefined }
   }
