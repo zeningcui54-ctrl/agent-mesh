@@ -8,6 +8,6 @@
   "scripts": {
     "build": "node scripts/generate-icon.mjs && tsc -p tsconfig.json",
     "start": "electron .",
-    "package": "electron-builder --win"
+    "package": "electron-builder --win --publish never"
   }
 }
