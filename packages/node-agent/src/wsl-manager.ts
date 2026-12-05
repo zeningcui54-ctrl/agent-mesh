@@ -1121,7 +1121,15 @@ export class WslVmProvider implements VmProvider {
     }
     const realDir = await realpath(dir).catch(() => dir)
     const trusted = new Set([normalizeWindowsPath(dir), normalizeWindowsPath(realDir)])
-    if (!trusted.has(normalizeWindowsPath(basePath))) {
+    let matched = trusted.has(normalizeWindowsPath(basePath))
+    if (!matched) {
+      const baseStat = await lstat(basePath).catch(() => undefined)
+      if (baseStat && !baseStat.isSymbolicLink()) {
+        const realBase = await realpath(basePath).catch(() => undefined)
+        if (realBase) matched = trusted.has(normalizeWindowsPath(realBase))
+      }
+    }
+    if (!matched) {
       return { ok: false, detail: `WSL 注册项的 BasePath 与受管目录不一致，已拒绝对 ${name} 执行操作。` }
     }
     return { ok: true }
