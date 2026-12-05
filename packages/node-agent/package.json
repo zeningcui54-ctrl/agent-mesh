@@ -1,0 +1,9 @@
+{
+  "name": "@agent-mesh/node-agent",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": "./dist/index.js",
+  "bin": { "amesh-node": "./amesh-node.mjs" },
+  "dependencies": { "@agent-mesh/shared": "0.1.0", "ws": "^8.18.0" },
+  "devDependencies": { "@types/ws": "^8.18.0" }
+}

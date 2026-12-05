@@ -1,0 +1,27 @@
+appId: com.agentmesh.desktop
+productName: AgentMesh
+copyright: Copyright © 2026 AgentMesh
+electronVersion: 45.5.0
+electronDist: ../../node_modules/electron/dist
+asar: false
+npmRebuild: false
+compression: normal
+directories:
+  app: stage
+  output: ../../release
+  buildResources: assets
+files:
+  - "**/*"
+  - "!**/*.map"
+win:
+  icon: assets/icon.png
+  signAndEditExecutable: false
+  target:
+    - target: dir
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+portable:
+  artifactName: AgentMesh-${version}-Portable.${ext}

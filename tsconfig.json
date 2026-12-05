@@ -1,0 +1,9 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./packages/shared" },
+    { "path": "./packages/node-agent" },
+    { "path": "./packages/hub-server" },
+    { "path": "./packages/cli" }
+  ]
+}

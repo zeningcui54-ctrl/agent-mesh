@@ -1,0 +1,648 @@
+/* ==========================================================================
+   Component Design System (CDS) — Warm Editorial Token Layer
+   --------------------------------------------------------------------------
+   Token structure and motion physics adapted from an MIT-licensed open-source
+   design-token specification. This file is brand-neutral: it carries only
+   colour ramps, surfaces, semantic roles, radii, shadows and motion curves.
+   No proprietary fonts, audio or binary assets are referenced.
+   Four layers only: raw ramps → semantic surfaces → purpose roles → utilities.
+   ========================================================================== */
+
+:root {
+  --cds-theme-api: 1;
+  --cds-rem-scale: 1;
+
+  /* ---- 1. Warm neutral ramp (35 steps) ---------------------------------- */
+  --cds-gray-0: #ffffff;
+  --cds-gray-10: #fcfcfb;
+  --cds-gray-20: #f9f9f7;
+  --cds-gray-30: #f6f6f4;
+  --cds-gray-40: #f3f3f0;
+  --cds-gray-50: #f0efec;
+  --cds-gray-60: #edece8;
+  --cds-gray-70: #eae9e4;
+  --cds-gray-80: #e7e6e1;
+  --cds-gray-90: #e4e3dd;
+  --cds-gray-100: #e1e0d9;
+  --cds-gray-150: #d2d1c7;
+  --cds-gray-200: #c3c2b7;
+  --cds-gray-250: #b4b3a8;
+  --cds-gray-300: #a5a49a;
+  --cds-gray-350: #97958d;
+  --cds-gray-400: #898781;
+  --cds-gray-450: #7b7974;
+  --cds-gray-500: #6d6b67;
+  --cds-gray-550: #5f5e5a;
+  --cds-gray-600: #52514e;
+  --cds-gray-650: #454442;
+  --cds-gray-700: #383835;
+  --cds-gray-750: #2c2c2a;
+  --cds-gray-800: #20201f;
+  --cds-gray-810: #1e1e1d;
+  --cds-gray-820: #1c1c1b;
+  --cds-gray-830: #1a1a19;
+  --cds-gray-840: #181817;
+  --cds-gray-850: #151515;
+  --cds-gray-860: #131313;
+  --cds-gray-870: #111111;
+  --cds-gray-880: #0f0f0f;
+  --cds-gray-890: #0d0d0d;
+  --cds-gray-900: #0b0b0b;
+
+  /* ---- 2. Clay / terracotta ramp (35 steps) ------------------------------ */
+  --cds-orange-0: #ffffff;
+  --cds-orange-10: #fefbfa;
+  --cds-orange-20: #fdf7f5;
+  --cds-orange-30: #fcf4f0;
+  --cds-orange-40: #faf0ec;
+  --cds-orange-50: #f9ece7;
+  --cds-orange-60: #f8e9e2;
+  --cds-orange-70: #f7e5dd;
+  --cds-orange-80: #f7e1d7;
+  --cds-orange-90: #f7dcd1;
+  --cds-orange-100: #f7d8cb;
+  --cds-orange-150: #f3c5b2;
+  --cds-orange-200: #f4ae94;
+  --cds-orange-250: #f09978;
+  --cds-orange-300: #ec835a;
+  --cds-orange-350: #eb6834;
+  --cds-orange-400: #d95926;
+  --cds-orange-450: #c25124;
+  --cds-orange-500: #ae461c;
+  --cds-orange-550: #993d19;
+  --cds-orange-600: #863311;
+  --cds-orange-650: #712b0f;
+  --cds-orange-700: #5d230b;
+  --cds-orange-750: #4b1b08;
+  --cds-orange-800: #371407;
+  --cds-orange-810: #341307;
+  --cds-orange-820: #301106;
+  --cds-orange-830: #2d1006;
+  --cds-orange-840: #290f06;
+  --cds-orange-850: #240e07;
+  --cds-orange-860: #1f0e08;
+  --cds-orange-870: #1a0e09;
+  --cds-orange-880: #150d0a;
+  --cds-orange-890: #100c0b;
+  --cds-orange-900: #0b0b0b;
+
+  /* ---- 3. Brand roles ---------------------------------------------------- */
+  --brand: #c6613f;
+  --cds-clay: #d97757;
+  --cds-clay-hover: #cc5a36;
+  --cds-clay-light: #fbf3ef;
+  --cds-clay-emphasized: #c6613f;
+
+  /* ---- 4. Surfaces (light warm paper) ------------------------------------ */
+  --cds-surface-0: var(--cds-gray-20); /* #f9f9f7 canvas */
+  --cds-surface-1: var(--cds-gray-10); /* #fcfcfb sidebar */
+  --cds-surface-2: var(--cds-gray-0);  /* #ffffff cards */
+  --cds-surface-3: var(--cds-gray-0);  /* #ffffff inputs / active */
+  --cds-surface-popover: var(--cds-gray-0);
+  --cds-bg-surface-0: var(--cds-surface-0);
+  --cds-bg-surface-1: var(--cds-surface-1);
+  --cds-bg-surface-2: var(--cds-surface-2);
+  --cds-bg-surface-3: var(--cds-surface-3);
+  --cds-bg-surface: var(--cds-surface-2);
+  --cds-bg-surface-elevated: var(--cds-surface-3);
+  --cds-bg-primary: var(--cds-surface-0);
+  --cds-bg-secondary: var(--cds-surface-1);
+  --cds-bg-input: var(--cds-surface-3);
+  --cds-page-bg: var(--cds-surface-0);
+  --cds-scroll-fade-strip-color: var(--cds-surface-1);
+
+  /* ---- 5. Alpha ladders & hairlines -------------------------------------- */
+  --cds-alpha-0: rgba(11, 11, 11, 0);
+  --cds-alpha-1: rgba(11, 11, 11, 0.05);
+  --cds-alpha-2: rgba(11, 11, 11, 0.10);
+  --cds-alpha-3: rgba(11, 11, 11, 0.20);
+  --cds-alpha-4: rgba(11, 11, 11, 0.32);
+  --cds-border: var(--cds-alpha-2);
+  --cds-border-subtle: var(--cds-alpha-2);
+  --cds-border-strong: var(--cds-alpha-3);
+  --cds-border-card: var(--cds-border);
+  --cds-ring-hairline: 1px;
+  --cds-ring-inner: 0px;
+  --cds-ring-outer: 1px;
+  --cds-ring-color: var(--cds-border);
+
+  --cds-fill-ghost-hover: var(--cds-alpha-1);
+  --cds-fill-ghost-selected: var(--cds-alpha-2);
+  --cds-fill-secondary: rgba(11, 11, 11, 0.055);
+  --cds-fill-secondary-hover: rgba(11, 11, 11, 0.09);
+  --cds-bg-hover: var(--cds-fill-ghost-hover);
+  --cds-bg-selected: var(--cds-fill-ghost-selected);
+  --cds-bg-neutral: var(--cds-alpha-1);
+  --cds-bg-neutral-hover: var(--cds-alpha-2);
+  --cds-bg-user-message: var(--cds-bg-neutral);
+  --cds-segmented-track: rgba(11, 11, 11, 0.06);
+  --cds-segmented-thumb: #ffffff;
+
+  /* ---- 6. Text ----------------------------------------------------------- */
+  --cds-text-primary: var(--cds-gray-900);
+  --cds-text-secondary: var(--cds-gray-600);
+  --cds-text-muted: var(--cds-gray-400);
+  --cds-text-tertiary: var(--cds-text-muted);
+  --cds-text-inverse: #ffffff;
+
+  /* ---- 7. Accent (warm blue, never neon) --------------------------------- */
+  --cds-blue-100: #cde2fb;
+  --cds-blue-250: #86b6ef;
+  --cds-blue-350: #4f92e8;
+  --cds-blue-450: #2a78d6;
+  --cds-blue-600: #184f95;
+  --cds-fill-accent: var(--cds-blue-450);
+  --cds-fill-accent-hover: #1f66bd;
+  --cds-text-accent: var(--cds-blue-600);
+  --cds-border-accent: var(--cds-blue-250);
+  --cds-bg-accent: var(--cds-blue-100);
+
+  /* ---- 8. Status --------------------------------------------------------- */
+  --cds-text-success: #2f7d57;
+  --cds-text-warning: #97651c;
+  --cds-text-danger: #b4453d;
+  --cds-text-info: var(--cds-text-accent);
+  --cds-fill-success: #3f9d6b;
+  --cds-fill-warning: #c08a2e;
+  --cds-fill-danger: #d4524a;
+  --cds-bg-success: rgba(63, 157, 107, 0.10);
+  --cds-bg-warning: rgba(192, 138, 46, 0.12);
+  --cds-bg-danger: rgba(212, 82, 74, 0.10);
+  --cds-bg-info: rgba(42, 120, 214, 0.09);
+
+  /* ---- 9. Elevation ------------------------------------------------------ */
+  --cds-shadow-color: rgba(11, 11, 11, 0.08);
+  --cds-shadow-sm:
+    0 1px 2px 0 rgba(11, 11, 11, 0.05),
+    0 2px 8px 0 rgba(11, 11, 11, 0.05);
+  --cds-shadow-md:
+    0 2px 4px 0 rgba(11, 11, 11, 0.05),
+    0 6px 16px 0 rgba(11, 11, 11, 0.07);
+  --cds-shadow-lg:
+    0 4px 8px 0 rgba(11, 11, 11, 0.06),
+    0 12px 28px -2px rgba(11, 11, 11, 0.10);
+  --cds-shadow-popover:
+    0 8px 24px rgba(11, 11, 11, 0.12),
+    0 2px 6px rgba(11, 11, 11, 0.07);
+  --cds-panel-shadow: inset 0 0 0 1px var(--cds-border);
+  --cds-panel-shadow-hover:
+    inset 0 0 0 1px var(--cds-border-strong),
+    0 4px 16px -2px rgba(11, 11, 11, 0.09);
+  --cds-shadow-composer:
+    0 4px 20px rgba(11, 11, 11, 0.035),
+    inset 0 0 0 1px var(--cds-border);
+  --cds-shadow-composer-hover:
+    0 4px 24px rgba(11, 11, 11, 0.06),
+    inset 0 0 0 1px var(--cds-border-strong);
+  --cds-shadow-composer-focus:
+    0 6px 26px rgba(11, 11, 11, 0.08),
+    inset 0 0 0 1px var(--cds-border-strong),
+    0 0 0 3px rgba(42, 120, 214, 0.14);
+  --cds-focus-shadow:
+    0 0 0 1.5px var(--cds-fill-accent),
+    0 0 0 4px rgba(42, 120, 214, 0.16);
+  --cds-shadow-drop-glow: inset 0 0 0 2px var(--cds-clay);
+
+  /* ---- 10. Radii --------------------------------------------------------- */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-3xl: 24px;
+  --cds-radius: 8px;
+  --radius: var(--cds-radius);
+  --radius-card: 12px;
+  --cds-radius-card: var(--radius-card);
+  --cds-card-radius: var(--radius-card);
+  --cds-radius-composer: 14px;
+  --cds-radius-code: 12px;
+  --cds-radius-dialog: 16px;
+  --cds-radius-pill: 9999px;
+  --df-radius-pill: 9999px;
+  --cds-message-bubble-radius: 12px;
+  --cds-radius-message-bubble: var(--cds-message-bubble-radius);
+  --cds-panel-radius: 10px;
+  --cds-radius-btn-md: 8px;
+  --cds-radius-btn-xs: 6px;
+
+  /* ---- 11. Density ------------------------------------------------------- */
+  --cds-gap-xl: 40px;
+  --cds-icon: 20px;
+  --cds-h-control--xs: 24px;
+  --cds-h-control--sm: 28px;
+  --cds-h-control: 32px;
+  --cds-h-control--lg: 40px;
+  --cds-h-control-nested: 22px;
+  --cds-pad-xs: 6px;
+  --cds-pad-sm: 8px;
+  --cds-pad-md: 12px;
+  --cds-pad-lg: 16px;
+  --cds-pad-xl: 24px;
+  --cds-message-bubble-pad-x: 16px;
+  --cds-message-bubble-pad-y: 12px;
+  --cds-message-bubble-measure: 85%;
+
+  /* ---- 12. Motion -------------------------------------------------------- */
+  --cds-dur-fast: 60ms;
+  --cds-dur-snap: 0.12s;
+  --cds-dur-base: 0.2s;
+  --cds-dur-sheet: 0.3s;
+  --cds-dur-slow: 0.45s;
+  --cds-ease-swift: cubic-bezier(0.16, 1, 0.3, 1);
+  --cds-ease-expand: cubic-bezier(0.19, 1, 0.22, 1);
+  --cds-ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --cds-ease-out: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --cds-ease-snap: cubic-bezier(0.32, 0.72, 0, 1);
+  --cds-ease-overshoot: cubic-bezier(0.34, 1.3, 0.64, 1);
+  --cds-ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --cds-ease-pulse: cubic-bezier(0.4, 0, 0.2, 1);
+  --cds-ease-rise: cubic-bezier(0.3, 0.7, 0.4, 1);
+  --cds-ease-fall: cubic-bezier(0, 0, 0.2, 1);
+  --cds-btn-spring: linear(
+    0, 0.2459, 0.6526, 0.9468, 1.0764, 1.0915, 1.0585, 1.0219,
+    0.9993, 0.9914, 0.9921, 0.9957, 0.9988, 1.0004, 1
+  );
+
+  /* ---- 13. Type stacks (system only, zero binary fonts) ------------------ */
+  --font-cjk-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI",
+    "Microsoft YaHei", "Noto Sans SC", "Source Han Sans SC";
+  --cds-font-sans: "Segoe UI Variable Text", "Segoe UI", ui-sans-serif,
+    -apple-system, BlinkMacSystemFont, var(--font-cjk-sans), system-ui,
+    sans-serif;
+  --cds-font-serif: ui-serif, Georgia, "Songti SC", "Noto Serif SC", serif;
+  --cds-font-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas,
+    "Liberation Mono", "Microsoft YaHei UI", monospace;
+  --font-sans: var(--cds-font-sans);
+  --font-mono: var(--cds-font-mono);
+
+  /* ---- 14. Scroll fade, skeleton, sticky edges --------------------------- */
+  --cds-scroll-fade-size: 28px;
+  --cds-scroll-fade-top: 0px;
+  --cds-scroll-fade-bottom: 0px;
+  --cds-skel-i: 0;
+  --cds-skeleton-base: var(--cds-alpha-1);
+  --cds-skeleton-sheen: rgba(255, 255, 255, 0.55);
+  --cds-sticky-edge-active: 0;
+  --cds-sticky-edge-start: 0px;
+  --cds-sticky-edge-end: 0px;
+
+  color-scheme: light;
+}
+
+/* ==========================================================================
+   Dark mode — warm charcoal. Only colour layers are overridden; geometry and
+   motion stay identical.
+   ========================================================================== */
+[data-mode="dark"],
+.dark {
+  --cds-surface-0: var(--cds-gray-900); /* #0b0b0b */
+  --cds-surface-1: var(--cds-gray-850); /* #151515 */
+  --cds-surface-2: var(--cds-gray-830); /* #1a1a19 */
+  --cds-surface-3: var(--cds-gray-800); /* #20201f */
+  --cds-surface-popover: var(--cds-gray-750); /* #2c2c2a */
+  --cds-scroll-fade-strip-color: var(--cds-surface-1);
+
+  --cds-clay: #d97757;
+  --cds-clay-hover: #e08264;
+  --cds-clay-light: #2a1a14;
+
+  --cds-alpha-0: rgba(255, 255, 255, 0);
+  --cds-alpha-1: rgba(255, 255, 255, 0.06);
+  --cds-alpha-2: rgba(255, 255, 255, 0.10);
+  --cds-alpha-3: rgba(255, 255, 255, 0.18);
+  --cds-alpha-4: rgba(255, 255, 255, 0.30);
+  --cds-fill-secondary: rgba(255, 255, 255, 0.08);
+  --cds-fill-secondary-hover: rgba(255, 255, 255, 0.13);
+
+  --cds-text-primary: #f0efec;
+  --cds-text-secondary: #c3c2b7;
+  --cds-text-muted: #898781;
+  --cds-text-inverse: #0b0b0b;
+
+  --cds-text-accent: #6da7ec;
+  --cds-border-accent: #0d366b;
+  --cds-bg-accent: rgba(42, 120, 214, 0.18);
+
+  --cds-text-success: #6fca9b;
+  --cds-text-warning: #e5b567;
+  --cds-text-danger: #ef8b8b;
+  --cds-fill-danger: #e0645c;
+  --cds-bg-success: rgba(111, 202, 155, 0.12);
+  --cds-bg-warning: rgba(229, 181, 103, 0.13);
+  --cds-bg-danger: rgba(239, 139, 139, 0.12);
+  --cds-bg-info: rgba(109, 167, 236, 0.12);
+
+  --cds-ring-inner: 1px;
+  --cds-ring-outer: 0px;
+  --cds-ring-color: rgba(255, 255, 255, 0.10);
+
+  --cds-shadow-sm:
+    0 1px 2px 0 rgba(0, 0, 0, 0.30),
+    0 2px 8px 0 rgba(0, 0, 0, 0.24);
+  --cds-shadow-md:
+    0 2px 4px 0 rgba(0, 0, 0, 0.32),
+    0 6px 16px 0 rgba(0, 0, 0, 0.28);
+  --cds-shadow-lg:
+    0 4px 8px 0 rgba(0, 0, 0, 0.36),
+    0 12px 28px -2px rgba(0, 0, 0, 0.34);
+  --cds-shadow-popover:
+    0 8px 24px rgba(0, 0, 0, 0.42),
+    0 2px 6px rgba(0, 0, 0, 0.28);
+  --cds-panel-shadow: inset 0 0 0 1px var(--cds-border);
+  --cds-panel-shadow-hover:
+    inset 0 0 0 1px var(--cds-border-strong),
+    0 6px 20px rgba(0, 0, 0, 0.5);
+  --cds-shadow-composer:
+    0 4px 20px rgba(0, 0, 0, 0.4),
+    inset 0 0 0 1px var(--cds-border);
+  --cds-shadow-composer-hover:
+    0 4px 24px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 1px var(--cds-border-strong);
+  --cds-shadow-composer-focus:
+    0 6px 26px rgba(0, 0, 0, 0.6),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.22),
+    0 0 0 3px rgba(109, 167, 236, 0.20);
+  --cds-focus-shadow:
+    0 0 0 1.5px var(--cds-fill-accent),
+    0 0 0 4px rgba(109, 167, 236, 0.22);
+  --cds-shadow-drop-glow: inset 0 0 0 2px var(--cds-clay);
+
+  --cds-segmented-track: rgba(255, 255, 255, 0.08);
+  --cds-segmented-thumb: #2c2c2a;
+  --cds-skeleton-base: rgba(255, 255, 255, 0.075);
+  --cds-skeleton-sheen: rgba(255, 255, 255, 0.12);
+
+  color-scheme: dark;
+}
+
+/* Retina hairline compensation (0.5px on 2x, 1/3px on 3x). */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 2dppx) {
+  :root { --cds-ring-hairline: 0.5px; }
+}
+@media (-webkit-min-device-pixel-ratio: 3), (min-resolution: 3dppx) {
+  :root { --cds-ring-hairline: 0.3333px; }
+}
+
+/* ==========================================================================
+   Base ergonomics
+   ========================================================================== */
+.cds-root {
+  font-family: var(--cds-font-sans);
+  color: var(--cds-text-primary);
+  background: var(--cds-surface-0);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  text-size-adjust: 100%;
+}
+
+.tnum,
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.mono {
+  font-family: var(--cds-font-mono);
+}
+
+.serif {
+  font-family: var(--cds-font-serif);
+}
+
+.hairline {
+  box-shadow: inset 0 0 0 var(--cds-ring-hairline) var(--cds-border);
+}
+
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   7-stop non-linear scroll fade
+   Alpha sampled at 0/15/30/45/60/75/87/100 — approximates the perceptual
+   power curve and avoids banding at high DPI.
+   ========================================================================== */
+.cds-scroll-fade {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    rgba(0, 0, 0, 0.05) calc(var(--cds-scroll-fade-top, 0px) * 0.15),
+    rgba(0, 0, 0, 0.18) calc(var(--cds-scroll-fade-top, 0px) * 0.30),
+    rgba(0, 0, 0, 0.38) calc(var(--cds-scroll-fade-top, 0px) * 0.45),
+    rgba(0, 0, 0, 0.64) calc(var(--cds-scroll-fade-top, 0px) * 0.60),
+    rgba(0, 0, 0, 0.84) calc(var(--cds-scroll-fade-top, 0px) * 0.75),
+    rgba(0, 0, 0, 0.94) calc(var(--cds-scroll-fade-top, 0px) * 0.87),
+    #000 var(--cds-scroll-fade-top, 0px),
+    #000 calc(100% - var(--cds-scroll-fade-bottom, 0px)),
+    rgba(0, 0, 0, 0.94) calc(100% - var(--cds-scroll-fade-bottom, 0px) * 0.87),
+    rgba(0, 0, 0, 0.84) calc(100% - var(--cds-scroll-fade-bottom, 0px) * 0.75),
+    rgba(0, 0, 0, 0.64) calc(100% - var(--cds-scroll-fade-bottom, 0px) * 0.60),
+    rgba(0, 0, 0, 0.38) calc(100% - var(--cds-scroll-fade-bottom, 0px) * 0.45),
+    rgba(0, 0, 0, 0.18) calc(100% - var(--cds-scroll-fade-bottom, 0px) * 0.30),
+    rgba(0, 0, 0, 0.05) calc(100% - var(--cds-scroll-fade-bottom, 0px) * 0.15),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    rgba(0, 0, 0, 0.05) calc(var(--cds-scroll-fade-top, 0px) * 0.15),
+    rgba(0, 0, 0, 0.18) calc(var(--cds-scroll-fade-top, 0px) * 0.30),
+    rgba(0, 0, 0, 0.38) calc(var(--cds-scroll-fade-top, 0px) * 0.45),
+    rgba(0, 0, 0, 0.64) calc(var(--cds-scroll-fade-top, 0px) * 0.60),
+    rgba(0, 0, 0, 0.84) calc(var(--cds-scroll-fade-top, 0px) * 0.75),
+    rgba(0, 0, 0, 0.94) calc(var(--cds-scroll-fade-top, 0px) * 0.87),
+    #000 var(--cds-scroll-fade-top, 0px),
+    #000 calc(100% - var(--cds-scroll-fade-bottom, 0px)),
+    rgba(0, 0, 0, 0.94) calc(100% - var(--cds-scroll-fade-bottom, 0px) * 0.87),
+    rgba(0, 0, 0, 0.84) calc(100% - var(--cds-scroll-fade-bottom, 0px) * 0.75),
+    rgba(0, 0, 0, 0.64) calc(100% - var(--cds-scroll-fade-bottom, 0px) * 0.60),
+    rgba(0, 0, 0, 0.38) calc(100% - var(--cds-scroll-fade-bottom, 0px) * 0.45),
+    rgba(0, 0, 0, 0.18) calc(100% - var(--cds-scroll-fade-bottom, 0px) * 0.30),
+    rgba(0, 0, 0, 0.05) calc(100% - var(--cds-scroll-fade-bottom, 0px) * 0.15),
+    transparent 100%
+  );
+  transition: mask-image 150ms linear, -webkit-mask-image 150ms linear;
+}
+
+/* ==========================================================================
+   Grid accordion (0fr ↔ 1fr). Height animation without layout jitter.
+   ========================================================================== */
+.cds-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--cds-dur-base) var(--cds-ease-expand);
+}
+.cds-fold[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+.cds-fold > * {
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   Status physics
+   ========================================================================== */
+@keyframes cds-clay-breathe {
+  0%, 100% { filter: brightness(0.96); transform: scale(0.86); }
+  50% { filter: brightness(1.06); transform: scale(1); }
+}
+@keyframes cds-dot-blink {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+@keyframes cds-dot-pulse {
+  0%, 5% { opacity: 0.2857; animation-timing-function: cubic-bezier(0.165, 0.84, 0.44, 1); }
+  15%, 25% { opacity: 1; animation-timing-function: cubic-bezier(0.165, 0.84, 0.44, 1); }
+  65%, 100% { opacity: 0.2857; }
+}
+@keyframes timeline-quiet-dot {
+  0%, 8% { opacity: 0; transform: translateY(2px); }
+  22% { opacity: 1; transform: translateY(-2.5px); }
+  36%, 70% { opacity: 1; transform: translateY(0); }
+  90%, 100% { opacity: 0; transform: translateY(0); }
+}
+@keyframes message-fade-up {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes cds-skeleton-sweep {
+  0% { transform: translate(-100%); }
+  100% { transform: translate(100%); }
+}
+@keyframes cds-progress-sweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(260%); }
+}
+@keyframes spinner-turn {
+  to { transform: rotate(360deg); }
+}
+
+.cds-dot {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  display: inline-block;
+  background: currentColor;
+}
+.cds-dot[data-kind="ready"] { color: var(--cds-text-success); }
+.cds-dot[data-kind="error"] { color: var(--cds-fill-danger); }
+.cds-dot[data-kind="idle"] { color: var(--cds-text-muted); }
+.cds-dot[data-kind="running"] {
+  color: var(--cds-clay);
+  animation: cds-dot-blink 1.2s ease-in-out infinite;
+}
+.cds-dot[data-kind="clay"] {
+  color: var(--cds-clay);
+  animation: cds-clay-breathe 3s ease-in-out infinite;
+}
+.cds-dot[data-kind="pulse"] {
+  color: var(--cds-clay);
+  animation: cds-dot-pulse 1.8s infinite;
+}
+
+.timeline-quiet-dots {
+  display: inline-flex;
+  gap: 3.5px;
+  position: relative;
+  top: 0.2em;
+}
+.timeline-quiet-dots > span {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--cds-clay);
+  opacity: 0;
+  animation: timeline-quiet-dot 1.9s var(--cds-ease-pulse) infinite;
+}
+.timeline-quiet-dots > span:nth-child(2) { animation-delay: 0.15s; }
+.timeline-quiet-dots > span:nth-child(3) { animation-delay: 0.3s; }
+
+.cds-message-enter {
+  animation: message-fade-up 0.45s var(--cds-ease-overshoot);
+}
+
+/* Skeleton */
+.cds-skeleton {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--cds-skeleton-base);
+}
+.cds-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translate(-100%);
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    var(--cds-skeleton-sheen) 50%,
+    transparent 65%
+  );
+  animation: cds-skeleton-sweep 2s linear infinite;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Utility surfaces
+   ========================================================================== */
+.cds-shadow-sm { box-shadow: var(--cds-shadow-sm); }
+.cds-shadow-md { box-shadow: var(--cds-shadow-md); }
+.cds-shadow-lg { box-shadow: var(--cds-shadow-lg); }
+.cds-shadow-popover { box-shadow: var(--cds-shadow-popover); }
+.cds-panel-shadow { box-shadow: var(--cds-panel-shadow); }
+
+.cds-card-interactive {
+  box-shadow: var(--cds-panel-shadow);
+  border-radius: var(--radius-card);
+  transition:
+    box-shadow 200ms var(--cds-ease-swift),
+    transform 200ms var(--cds-ease-swift);
+}
+.cds-card-interactive:hover {
+  box-shadow: var(--cds-panel-shadow-hover);
+  transform: translateY(-1.5px);
+}
+.cds-card-interactive:active {
+  transform: translateY(0) scale(0.995);
+}
+
+/* Focus ring — warm blue, never neon. */
+.cds-focusable:focus-visible {
+  outline: none;
+  box-shadow: var(--cds-focus-shadow);
+}
+
+/* OS reduced motion fallback. */
+@media (prefers-reduced-motion: reduce) {
+  .cds-skeleton::after,
+  .timeline-quiet-dots > span,
+  .cds-dot[data-kind="running"],
+  .cds-dot[data-kind="clay"],
+  .cds-dot[data-kind="pulse"] {
+    animation: none;
+  }
+  .cds-fold {
+    transition: none;
+  }
+}

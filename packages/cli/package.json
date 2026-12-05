@@ -1,0 +1,8 @@
+{
+  "name": "@agent-mesh/cli",
+  "version": "0.1.0",
+  "type": "module",
+  "bin": { "amesh": "./amesh.mjs" },
+  "dependencies": { "@agent-mesh/shared": "0.1.0", "ws": "^8.18.0" },
+  "devDependencies": { "@types/ws": "^8.18.0" }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "@agent-mesh/hub-server",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": "./dist/index.js",
+  "dependencies": {
+    "@agent-mesh/shared": "0.1.0",
+    "@agent-mesh/node-agent": "0.1.0",
+    "express": "^5.1.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": { "@types/express": "^5.0.0", "@types/ws": "^8.18.0" }
+}

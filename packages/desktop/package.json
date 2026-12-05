@@ -1,0 +1,13 @@
+{
+  "name": "@agent-mesh/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "AgentMesh Windows desktop shell (Electron)",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "node scripts/generate-icon.mjs && tsc -p tsconfig.json",
+    "start": "electron .",
+    "package": "electron-builder --win"
+  }
+}
